@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Cefaleia · Dr. Vernior Junior</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --surface2: #F0EEE9;
+    --border: #E2DED7;
+    --text: #1A1916;
+    --text2: #6B6760;
+    --text3: #9B9890;
+    --accent: #7B5EA7;
+    --accent-light: #EDE8F5;
+    --accent-dark: #5A4080;
+    --danger: #C0392B;
+    --danger-light: #FDECEA;
+    --warn: #D4820A;
+    --warn-light: #FEF3E2;
+    --ok: #2E7D52;
+    --ok-light: #E8F5EE;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.3px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo svg { width: 22px; height: 22px; }
+  .nav-tabs {
+    display: flex;
+    gap: 2px;
+  }
+  .nav-tab {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text2);
+    transition: all .15s;
+  }
+  .nav-tab.active {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .nav-tab:hover:not(.active) { background: var(--surface2); }
+
+  /* MAIN */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+
+  /* FORM ELEMENTS */
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 5px;
+  }
+  input[type=text], input[type=date], input[type=time], select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color .15s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+
+  .field { margin-bottom: 1rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+  /* EVA SLIDER */
+  .eva-wrap { padding: 0.5rem 0; }
+  .eva-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    outline: none;
+    border: none;
+    background: linear-gradient(to right, #2E7D52, #D4820A, #C0392B);
+    margin-bottom: 6px;
+    cursor: pointer;
+  }
+  .eva-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+  .eva-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text3);
+  }
+  .eva-value-display {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    margin: 6px 0 2px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .eva-desc {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  /* TAG SELECTORS */
+  .tag-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 2px;
+  }
+  .tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--text2);
+    user-select: none;
+    transition: all .15s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .tag.sel {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* BTN */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: all .15s;
+  }
+  .btn:hover { background: var(--surface2); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-danger {
+    background: var(--danger-light);
+    border-color: #f5b5b0;
+    color: var(--danger);
+  }
+  .btn-danger:hover { background: #fad7d4; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+  .stat-label { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .stat-val { font-size: 26px; font-weight: 600; font-family: 'DM Serif Display', serif; color: var(--accent); line-height: 1; }
+  .stat-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* HISTORY LIST */
+  .entry-list { display: flex; flex-direction: column; gap: 10px; }
+  .entry-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+  .entry-eva-badge {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700;
+    font-family: 'DM Serif Display', serif;
+    flex-shrink: 0;
+  }
+  .entry-body { flex: 1; min-width: 0; }
+  .entry-date { font-size: 12px; color: var(--text3); margin-bottom: 2px; }
+  .entry-head { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .entry-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .entry-tag {
+    font-size: 11px; padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--surface2);
+    color: var(--text2);
+  }
+  .entry-actions { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    color: var(--text2);
+    font-size: 14px;
+    transition: all .15s;
+  }
+  .icon-btn:hover { background: var(--danger-light); color: var(--danger); border-color: #f5b5b0; }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text3);
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 0.75rem; }
+  .empty-title { font-size: 16px; font-weight: 500; color: var(--text2); margin-bottom: 0.4rem; }
+  .empty-sub { font-size: 13px; }
+
+  /* CALENDARIO MINI */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 0.5rem;
+  }
+  .cal-day-header {
+    font-size: 10px;
+    text-align: center;
+    color: var(--text3);
+    font-weight: 600;
+    padding: 2px 0;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: var(--text3);
+    position: relative;
+  }
+  .cal-day.has-entry {
+    cursor: pointer;
+  }
+  .cal-dot {
+    position: absolute;
+    bottom: 3px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+  }
+  .cal-day.today { font-weight: 600; color: var(--text); background: var(--surface2); }
+
+  /* BADGE EVA COLORS */
+  .eva-0-3 { background: #E8F5EE; color: #1A5C35; }
+  .eva-4-6 { background: #FEF3E2; color: #7A4500; }
+  .eva-7-10 { background: #FDECEA; color: #8B1A12; }
+
+  /* EXPORT */
+  .export-preview {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    font-size: 12px;
+    font-family: monospace;
+    max-height: 200px;
+    overflow-y: auto;
+    color: var(--text2);
+    white-space: pre-wrap;
+    margin: 1rem 0;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 999;
+    transition: transform .3s ease;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+  .modal-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-bottom: 0.75rem;
+  }
+  .modal-body { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 1.25rem; }
+  .modal-footer { display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* SECTION HEADING */
+  .sec-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .sec-sub { font-size: 13px; color: var(--text3); margin-bottom: 1.5rem; }
+
+  /* CHART BAR */
+  .mini-chart { display: flex; align-items: flex-end; gap: 4px; height: 60px; margin-top: 0.5rem; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+  .bar { width: 100%; border-radius: 3px 3px 0 0; min-height: 2px; background: var(--accent); opacity: 0.7; transition: height .3s; }
+  .bar-label { font-size: 9px; color: var(--text3); }
+
+  /* PATIENT INFO */
+  .patient-badge {
+    background: var(--accent-light);
+    border: 1px solid #D4C8EF;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .patient-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 600; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .patient-name { font-weight: 500; font-size: 14px; }
+  .patient-since { font-size: 12px; color: var(--text3); }
+
+  @media (max-width: 500px) {
+    .field-row { grid-template-columns: 1fr; }
+    .nav-tab { padding: 6px 10px; font-size: 12px; }
+    main { padding: 1.25rem 1rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M8 12s1-2 4-2 4 2 4 2"/>
+      <line x1="12" y1="8" x2="12" y2="8.01"/>
+    </svg>
+    <div>
+      <div>Diário de Cefaleia</div>
+      <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:400;color:var(--text3);letter-spacing:0.02em;margin-top:-2px">Dr. Vernior Junior</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="goPage('registrar')">Registrar</button>
+    <button class="nav-tab" onclick="goPage('historico')">Histórico</button>
+    <button class="nav-tab" onclick="goPage('relatorio')">Relatório</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- PAGE: REGISTRAR -->
+  <div class="page active" id="page-registrar">
+    <div id="patient-badge-wrap"></div>
+    <p class="sec-title">Nova entrada</p>
+    <p class="sec-sub">Registre sua crise de cabeça com o máximo de detalhes possível.</p>
+
+    <div class="card">
+      <div class="card-title">Quando aconteceu</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Data</label>
+          <input type="date" id="f-data">
+        </div>
+        <div class="field">
+          <label>Horário de início</label>
+          <input type="time" id="f-inicio">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Horário de fim (se terminou)</label>
+          <input type="time" id="f-fim">
+        </div>
+        <div class="field">
+          <label>Duração estimada</label>
+          <select id="f-duracao">
+            <option value="">Selecione...</option>
+            <option>Menos de 1 hora</option>
+            <option>1–4 horas</option>
+            <option>4–12 horas</option>
+            <option>12–24 horas</option>
+            <option>Mais de 24 horas</option>
+            <option>Ainda está presente</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Intensidade da dor</div>
+      <div class="eva-wrap">
+        <div class="eva-value-display" id="eva-num">7</div>
+        <div class="eva-desc" id="eva-desc-text">Dor intensa</div>
+        <input type="range" class="eva-slider" min="0" max="10" value="7" id="f-eva"
+          oninput="updateEva(this.value)">
+        <div class="eva-labels"><span>0 Sem dor</span><span>5 Moderada</span><span>10 Insuportável</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Localização e tipo de dor</div>
+      <div class="field" style="margin-bottom:1rem">
+        <label>Onde dói?</label>
+        <div class="tag-grid" id="tags-local">
+          <div class="tag" onclick="toggleTag(this)">Hemicraniana esquerda</div>
+          <div class="tag" onclick="toggleTag(this)">Hemicraniana direita</div>
+          <div class="tag" onclick="toggleTag(this)">Bilateral / testa</div>
+          <div class="tag" onclick="toggleTag(this)">Nuca / occipital</div>
+          <div class="tag" onclick="toggleTag(this)">Olhos / órbita</div>
+          <div class="tag" onclick="toggleTag(this)">Difusa / toda a cabeça</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Como é a dor?</label>
+        <div class="tag-grid" id="tags-carac">
+          <div class="tag" onclick="toggleTag(this)">Latejante / pulsátil</div>
+          <div class="tag" onclick="toggleTag(this)">Pressão / aperto</div>
+          <div class="tag" onclick="toggleTag(this)">Queimação</div>
+          <div class="tag" onclick="toggleTag(this)">Pontada</div>
+          <div class="tag" onclick="toggleTag(this)">Peso</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Sintomas que acompanharam</div>
+      <div class="tag-grid" id="tags-sintomas">
+        <div class="tag" onclick="toggleTag(this)">Náusea</div>
+        <div class="tag" onclick="toggleTag(this)">Vômito</div>
+        <div class="tag" onclick="toggleTag(this)">Sensibilidade à luz</div>
+        <div class="tag" onclick="toggleTag(this)">Sensibilidade ao som</div>
+        <div class="tag" onclick="toggleTag(this)">Visão embaçada</div>
+        <div class="tag" onclick="toggleTag(this)">Aura visual (faíscas/manchas)</div>
+        <div class="tag" onclick="toggleTag(this)">Formigamento</div>
+        <div class="tag" onclick="toggleTag(this)">Tontura</div>
+        <div class="tag" onclick="toggleTag(this)">Dificuldade de concentração</div>
+        <div class="tag" onclick="toggleTag(this)">Lacrimejamento</div>
+        <div class="tag" onclick="toggleTag(this)">Nariz entupido</div>
+        <div class="tag" onclick="toggleTag(this)">Dor no pescoço</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">O que pode ter causado</div>
+      <div class="tag-grid" id="tags-gatilhos">
+        <div class="tag" onclick="toggleTag(this)">Estresse</div>
+        <div class="tag" onclick="toggleTag(this)">Sono ruim / falta de sono</div>
+        <div class="tag" onclick="toggleTag(this)">Período menstrual</div>
+        <div class="tag" onclick="toggleTag(this)">Mudança de tempo</div>
+        <div class="tag" onclick="toggleTag(this)">Jejum / pulou refeição</div>
+        <div class="tag" onclick="toggleTag(this)">Álcool</div>
+        <div class="tag" onclick="toggleTag(this)">Cafeína (excesso ou falta)</div>
+        <div class="tag" onclick="toggleTag(this)">Luz forte / tela</div>
+        <div class="tag" onclick="toggleTag(this)">Cheiros fortes</div>
+        <div class="tag" onclick="toggleTag(this)">Muito barulho</div>
+        <div class="tag" onclick="toggleTag(this)">Atividade física</div>
+        <div class="tag" onclick="toggleTag(this)">Não identificado</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Medicamentos tomados</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Medicamento 1</label>
+          <input type="text" id="f-med1" placeholder="Ex: Sumatriptano 50mg">
+        </div>
+        <div class="field">
+          <label>Horário</label>
+          <input type="time" id="f-med1h">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Medicamento 2 (se usou)</label>
+          <input type="text" id="f-med2" placeholder="Ex: Dipirona 500mg">
+        </div>
+        <div class="field">
+          <label>Horário</label>
+          <input type="time" id="f-med2h">
+        </div>
+      </div>
+      <div class="field">
+        <label>Resultado do medicamento</label>
+        <div class="tag-grid" id="tags-resultado">
+          <div class="tag" onclick="toggleTag(this)">Sem efeito</div>
+          <div class="tag" onclick="toggleTag(this)">Melhora parcial</div>
+          <div class="tag" onclick="toggleTag(this)">Melhora boa</div>
+          <div class="tag" onclick="toggleTag(this)">Alívio completo</div>
+          <div class="tag" onclick="toggleTag(this)">Não tomei remédio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Impacto no dia</div>
+      <div class="field">
+        <label>Como a dor afetou suas atividades?</label>
+        <div class="tag-grid" id="tags-impacto">
+          <div class="tag" onclick="toggleTag(this)">Consegui trabalhar normalmente</div>
+          <div class="tag" onclick="toggleTag(this)">Trabalhei com dificuldade</div>
+          <div class="tag" onclick="toggleTag(this)">Precisei parar as atividades</div>
+          <div class="tag" onclick="toggleTag(this)">Fiquei de repouso na cama</div>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Observações (qualquer coisa que queira registrar)</label>
+        <textarea id="f-obs" placeholder="Ex: Comecei a sentir no trabalho, após reunião estressante..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="salvarEntrada()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Salvar registro
+      </button>
+      <button class="btn" onclick="limparForm()">Limpar</button>
+    </div>
+  </div>
+
+  <!-- PAGE: HISTÓRICO -->
+  <div class="page" id="page-historico">
+    <p class="sec-title">Histórico</p>
+    <p class="sec-sub" id="hist-sub">Todos os registros salvos.</p>
+
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <div class="card" id="cal-card" style="display:none">
+      <div class="card-title">Calendário do mês atual</div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <div class="card" id="chart-card" style="display:none">
+      <div class="card-title">Intensidade média — últimos 12 meses</div>
+      <div class="mini-chart" id="mini-chart"></div>
+    </div>
+
+    <div id="entry-list-wrap"></div>
+  </div>
+
+  <!-- PAGE: RELATÓRIO -->
+  <div class="page" id="page-relatorio">
+    <p class="sec-title">Relatório para o médico</p>
+    <p class="sec-sub">Exporte seu diário e leve para a consulta.</p>
+
+    <div class="card">
+      <div class="card-title">Período do relatório</div>
+      <div class="field-row">
+        <div class="field">
+          <label>De</label>
+          <input type="date" id="r-de">
+        </div>
+        <div class="field">
+          <label>Até</label>
+          <input type="date" id="r-ate">
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button class="btn btn-primary" onclick="gerarRelatorio()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Gerar relatório PDF
+        </button>
+        <button class="btn" onclick="exportarJSON()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar dados (.json)
+        </button>
+      </div>
+    </div>
+
+    <div id="relatorio-preview" style="display:none" class="card">
+      <div class="card-title">Prévia do relatório</div>
+      <div id="relatorio-content"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL PERFIL -->
+<div class="modal-overlay" id="modal-perfil">
+  <div class="modal">
+    <div class="modal-title">Bem-vindo ao seu Diário de Cefaleia</div>
+    <div class="modal-body">Para começar, informe seu nome. Isso vai aparecer no relatório que você leva ao médico.</div>
+    <div class="field" style="margin-bottom:1rem">
+      <label>Seu nome</label>
+      <input type="text" id="m-nome" placeholder="Nome completo">
+    </div>
+    <div class="field" style="margin-bottom:1.25rem">
+      <label>Data de nascimento (opcional)</label>
+      <input type="date" id="m-nasc">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="salvarPerfil()">Começar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- STATE ----
+let dados = JSON.parse(localStorage.getItem('cef_dados') || '[]');
+let perfil = JSON.parse(localStorage.getItem('cef_perfil') || 'null');
+
+const EVA_DESC = ['Sem dor','Mínima','Leve','Leve a moderada','Moderada','Moderada','Intensa','Intensa','Muito intensa','Muito intensa','Insuportável'];
+const EVA_COLORS = [
+  '#2E7D52','#2E7D52','#2E7D52','#2E7D52',
+  '#D4820A','#D4820A','#D4820A',
+  '#C0392B','#C0392B','#C0392B','#C0392B'
+];
+
+function evaClass(v){ return v<=3?'eva-0-3':v<=6?'eva-4-6':'eva-7-10'; }
+
+// ---- INIT ----
+window.onload = function(){
+  setToday();
+  updateEva(7);
+  if(!perfil){ document.getElementById('modal-perfil').classList.add('open'); }
+  else { renderPatientBadge(); }
+  renderHistorico();
+  setRelatorioDefaults();
+};
+
+function setToday(){
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-data').value = today;
+  const now = new Date();
+  const hm = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('f-inicio').value = hm;
+}
+
+function salvarPerfil(){
+  const nome = document.getElementById('m-nome').value.trim();
+  if(!nome){ alert('Por favor informe seu nome.'); return; }
+  perfil = { nome, nasc: document.getElementById('m-nasc').value, desde: new Date().toISOString().split('T')[0] };
+  localStorage.setItem('cef_perfil', JSON.stringify(perfil));
+  document.getElementById('modal-perfil').classList.remove('open');
+  renderPatientBadge();
+}
+
+function renderPatientBadge(){
+  if(!perfil) return;
+  const initials = perfil.nome.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  document.getElementById('patient-badge-wrap').innerHTML = `
+    <div class="patient-badge">
+      <div class="patient-avatar">${initials}</div>
+      <div>
+        <div class="patient-name">${perfil.nome}</div>
+        <div class="patient-since">Diário iniciado em ${fmtDate(perfil.desde)}</div>
+      </div>
+    </div>`;
+}
+
+// ---- EVA ----
+function updateEva(v){
+  v = parseInt(v);
+  document.getElementById('eva-num').textContent = v;
+  document.getElementById('eva-desc-text').textContent = EVA_DESC[v];
+  document.getElementById('eva-num').style.color = EVA_COLORS[v];
+}
+
+// ---- TAGS ----
+function toggleTag(el){ el.classList.toggle('sel'); }
+
+function getSelectedTags(containerId){
+  return [...document.querySelectorAll('#'+containerId+' .tag.sel')].map(t=>t.textContent);
+}
+
+// ---- SAVE ----
+function salvarEntrada(){
+  const data = document.getElementById('f-data').value;
+  if(!data){ showToast('Informe a data da crise.'); return; }
+  const entrada = {
+    id: Date.now(),
+    data,
+    inicio: document.getElementById('f-inicio').value,
+    fim: document.getElementById('f-fim').value,
+    duracao: document.getElementById('f-duracao').value,
+    eva: parseInt(document.getElementById('f-eva').value),
+    local: getSelectedTags('tags-local'),
+    carac: getSelectedTags('tags-carac'),
+    sintomas: getSelectedTags('tags-sintomas'),
+    gatilhos: getSelectedTags('tags-gatilhos'),
+    med1: document.getElementById('f-med1').value,
+    med1h: document.getElementById('f-med1h').value,
+    med2: document.getElementById('f-med2').value,
+    med2h: document.getElementById('f-med2h').value,
+    resultado: getSelectedTags('tags-resultado'),
+    impacto: getSelectedTags('tags-impacto'),
+    obs: document.getElementById('f-obs').value
+  };
+  dados.unshift(entrada);
+  localStorage.setItem('cef_dados', JSON.stringify(dados));
+  showToast('Registro salvo!');
+  limparForm();
+  renderHistorico();
+}
+
+function limparForm(){
+  document.getElementById('f-fim').value='';
+  document.getElementById('f-duracao').value='';
+  document.getElementById('f-med1').value='';
+  document.getElementById('f-med1h').value='';
+  document.getElementById('f-med2').value='';
+  document.getElementById('f-med2h').value='';
+  document.getElementById('f-obs').value='';
+  document.getElementById('f-eva').value=7;
+  updateEva(7);
+  document.querySelectorAll('.tag.sel').forEach(t=>t.classList.remove('sel'));
+  setToday();
+}
+
+function deletarEntrada(id){
+  if(!confirm('Remover este registro?')) return;
+  dados = dados.filter(d=>d.id!==id);
+  localStorage.setItem('cef_dados', JSON.stringify(dados));
+  renderHistorico();
+  showToast('Registro removido.');
+}
+
+// ---- RENDER HISTÓRICO ----
+function renderHistorico(){
+  // Stats
+  const grid = document.getElementById('stats-grid');
+  if(dados.length===0){
+    grid.innerHTML='';
+    document.getElementById('cal-card').style.display='none';
+    document.getElementById('chart-card').style.display='none';
+    document.getElementById('entry-list-wrap').innerHTML=`
+      <div class="empty">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">Nenhum registro ainda</div>
+        <div class="empty-sub">Vá para a aba "Registrar" para adicionar sua primeira crise.</div>
+      </div>`;
+    document.getElementById('hist-sub').textContent='Nenhum registro ainda.';
+    return;
+  }
+
+  const total = dados.length;
+  const evaMedia = (dados.reduce((a,d)=>a+d.eva,0)/total).toFixed(1);
+  const now = new Date();
+  const mes = now.getMonth(); const ano = now.getFullYear();
+  const estesMes = dados.filter(d=>{ const dt=new Date(d.data+'T12:00'); return dt.getMonth()===mes && dt.getFullYear()===ano; });
+  const maxEva = Math.max(...dados.map(d=>d.eva));
+  grid.innerHTML=`
+    <div class="stat-box"><div class="stat-label">Total de crises</div><div class="stat-val">${total}</div><div class="stat-sub">registradas</div></div>
+    <div class="stat-box"><div class="stat-label">Este mês</div><div class="stat-val">${estesMes.length}</div><div class="stat-sub">dias com crise</div></div>
+    <div class="stat-box"><div class="stat-label">Intensidade média</div><div class="stat-val">${evaMedia}</div><div class="stat-sub">escala 0–10</div></div>
+    <div class="stat-box"><div class="stat-label">Pior crise</div><div class="stat-val">${maxEva}</div><div class="stat-sub">EVA máximo</div></div>
+  `;
+
+  document.getElementById('hist-sub').textContent=`${total} registro${total!==1?'s':''} no total.`;
+
+  // Calendar
+  renderCalendario(estesMes, mes, ano);
+
+  // Mini chart
+  renderMiniChart();
+
+  // List
+  const wrap = document.getElementById('entry-list-wrap');
+  wrap.innerHTML='<div class="entry-list">'+dados.map(d=>entryHTML(d)).join('')+'</div>';
+}
+
+function entryHTML(d){
+  const allTags = [...d.local,...d.carac,...d.sintomas,...d.gatilhos,...d.resultado,...d.impacto].filter(Boolean);
+  const visibleTags = allTags.slice(0,5);
+  const extra = allTags.length > 5 ? `<span class="entry-tag">+${allTags.length-5}</span>` : '';
+  const meds = [d.med1,d.med2].filter(Boolean).join(', ') || '—';
+  return `
+  <div class="entry-card">
+    <div class="entry-eva-badge ${evaClass(d.eva)}">${d.eva}</div>
+    <div class="entry-body">
+      <div class="entry-date">${fmtDate(d.data)} ${d.inicio?'· '+d.inicio:''} ${d.duracao?'· '+d.duracao:''}</div>
+      <div class="entry-head">${d.local.join(', ')||'Localização não informada'}</div>
+      <div style="font-size:12px;color:var(--text3);margin:2px 0 4px">Remédio: ${meds}</div>
+      <div class="entry-tags">
+        ${visibleTags.map(t=>`<span class="entry-tag">${t}</span>`).join('')}${extra}
+      </div>
+      ${d.obs?`<div style="font-size:12px;color:var(--text2);margin-top:6px;font-style:italic">"${d.obs.slice(0,120)}${d.obs.length>120?'…':''}"</div>`:''}
+    </div>
+    <div class="entry-actions">
+      <div class="icon-btn" onclick="deletarEntrada(${d.id})" title="Remover">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCalendario(estesMes, mes, ano){
+  const card = document.getElementById('cal-card');
+  card.style.display='block';
+  const diasComCrise = new Set(estesMes.map(d=>parseInt(d.data.split('-')[2])));
+  const evaByDay = {};
+  estesMes.forEach(d=>{ const day=parseInt(d.data.split('-')[2]); if(!evaByDay[day]||d.eva>evaByDay[day]) evaByDay[day]=d.eva; });
+
+  const headers=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const primeiroDia = new Date(ano,mes,1).getDay();
+  const diasNoMes = new Date(ano,mes+1,0).getDate();
+  const hoje = new Date().getDate();
+  const mesAtual = new Date().getMonth()===mes && new Date().getFullYear()===ano;
+
+  let html = headers.map(h=>`<div class="cal-day-header">${h}</div>`).join('');
+  for(let i=0;i<primeiroDia;i++) html+=`<div class="cal-day"></div>`;
+  for(let d=1;d<=diasNoMes;d++){
+    const temCrise = diasComCrise.has(d);
+    const eva = evaByDay[d]||0;
+    const dotColor = eva<=3?'#2E7D52':eva<=6?'#D4820A':'#C0392B';
+    const isHoje = mesAtual && d===hoje;
+    html+=`<div class="cal-day ${isHoje?'today':''} ${temCrise?'has-entry':''}">${d}${temCrise?`<span class="cal-dot" style="background:${dotColor}"></span>`:''}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=html;
+}
+
+function renderMiniChart(){
+  const card = document.getElementById('chart-card');
+  card.style.display='block';
+  const now = new Date();
+  const months=[];
+  for(let i=11;i>=0;i--){
+    const d = new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push({mes:d.getMonth(),ano:d.getFullYear(),label:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][d.getMonth()]});
+  }
+  const maxVal = 10;
+  const bars = months.map(m=>{
+    const entries = dados.filter(d=>{ const dt=new Date(d.data+'T12:00'); return dt.getMonth()===m.mes && dt.getFullYear()===m.ano; });
+    const avg = entries.length? (entries.reduce((a,d)=>a+d.eva,0)/entries.length) : 0;
+    const pct = Math.round((avg/maxVal)*100);
+    return `<div class="bar-wrap"><div class="bar" style="height:${pct}%;background:${avg>6?'#C0392B':avg>3?'#D4820A':'#2E7D52'}"></div><div class="bar-label">${m.label}</div></div>`;
+  });
+  document.getElementById('mini-chart').innerHTML=bars.join('');
+}
+
+// ---- RELATÓRIO ----
+function setRelatorioDefaults(){
+  const hoje = new Date();
+  const mesPassado = new Date(hoje.getFullYear(), hoje.getMonth()-1, hoje.getDate());
+  document.getElementById('r-ate').value = hoje.toISOString().split('T')[0];
+  document.getElementById('r-de').value = mesPassado.toISOString().split('T')[0];
+}
+
+function gerarRelatorio(){
+  const de = document.getElementById('r-de').value;
+  const ate = document.getElementById('r-ate').value;
+  if(!de||!ate){ showToast('Informe o período.'); return; }
+
+  const filtrados = dados.filter(d=>d.data>=de && d.data<=ate);
+  if(filtrados.length===0){ showToast('Nenhum registro neste período.'); return; }
+
+  const total = filtrados.length;
+  const evaMedia = (filtrados.reduce((a,d)=>a+d.eva,0)/total).toFixed(1);
+  const maxEva = Math.max(...filtrados.map(d=>d.eva));
+  const dias = new Set(filtrados.map(d=>d.data)).size;
+
+  const gatilhosFreq = {};
+  filtrados.forEach(d=>d.gatilhos.forEach(g=>{ gatilhosFreq[g]=(gatilhosFreq[g]||0)+1; }));
+  const topGatilhos = Object.entries(gatilhosFreq).sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+  const sintomasFreq = {};
+  filtrados.forEach(d=>d.sintomas.forEach(s=>{ sintomasFreq[s]=(sintomasFreq[s]||0)+1; }));
+  const topSintomas = Object.entries(sintomasFreq).sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+  const medFreq = {};
+  filtrados.forEach(d=>{
+    if(d.med1) medFreq[d.med1]=(medFreq[d.med1]||0)+1;
+    if(d.med2) medFreq[d.med2]=(medFreq[d.med2]||0)+1;
+  });
+  const topMeds = Object.entries(medFreq).sort((a,b)=>b[1]-a[1]);
+
+  const nome = perfil?perfil.nome:'Paciente';
+
+  const content = document.getElementById('relatorio-content');
+  content.innerHTML = `
+    <div style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+      <div style="font-size:18px;font-family:'DM Serif Display',serif;margin-bottom:2px">${nome}</div>
+      <div style="font-size:12px;color:var(--text3)">Período: ${fmtDate(de)} a ${fmtDate(ate)} · Gerado em ${fmtDate(new Date().toISOString().split('T')[0])}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:1.25rem">
+      <div style="background:var(--surface2);border-radius:8px;padding:10px 12px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em">Crises</div><div style="font-size:22px;font-family:'DM Serif Display',serif;color:var(--accent)">${total}</div></div>
+      <div style="background:var(--surface2);border-radius:8px;padding:10px 12px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em">Dias afetados</div><div style="font-size:22px;font-family:'DM Serif Display',serif;color:var(--accent)">${dias}</div></div>
+      <div style="background:var(--surface2);border-radius:8px;padding:10px 12px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em">EVA médio</div><div style="font-size:22px;font-family:'DM Serif Display',serif;color:var(--accent)">${evaMedia}</div></div>
+      <div style="background:var(--surface2);border-radius:8px;padding:10px 12px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em">EVA máximo</div><div style="font-size:22px;font-family:'DM Serif Display',serif;color:var(--accent)">${maxEva}</div></div>
+    </div>
+
+    ${topGatilhos.length?`<div style="margin-bottom:1rem"><div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Gatilhos mais frequentes</div>${topGatilhos.map(([g,n])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border)"><span>${g}</span><span style="font-weight:600;color:var(--accent)">${n}x</span></div>`).join('')}</div>`:''}
+
+    ${topSintomas.length?`<div style="margin-bottom:1rem"><div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Sintomas mais relatados</div>${topSintomas.map(([s,n])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border)"><span>${s}</span><span style="font-weight:600;color:var(--accent)">${n}x</span></div>`).join('')}</div>`:''}
+
+    ${topMeds.length?`<div style="margin-bottom:1rem"><div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Medicamentos usados</div>${topMeds.map(([m,n])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border)"><span>${m}</span><span style="font-weight:600;color:var(--accent)">${n}x</span></div>`).join('')}</div>`:''}
+
+    <div style="margin-bottom:0.5rem"><div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Registro detalhado</div>
+    ${filtrados.map(d=>`
+      <div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px">
+        <div style="font-weight:600;margin-bottom:3px">${fmtDate(d.data)} — EVA ${d.eva}/10</div>
+        ${d.inicio?`<div style="color:var(--text3)">Início: ${d.inicio}${d.fim?' · Fim: '+d.fim:''}${d.duracao?' · '+d.duracao:''}</div>`:''}
+        ${d.local.length?`<div>Local: ${d.local.join(', ')}</div>`:''}
+        ${d.carac.length?`<div>Tipo: ${d.carac.join(', ')}</div>`:''}
+        ${d.sintomas.length?`<div>Sintomas: ${d.sintomas.join(', ')}</div>`:''}
+        ${d.gatilhos.length?`<div>Gatilhos: ${d.gatilhos.join(', ')}</div>`:''}
+        ${d.med1?`<div>Medicamento: ${d.med1}${d.med1h?' ('+d.med1h+')':''}${d.med2?' / '+d.med2+(d.med2h?' ('+d.med2h+')':''):''}</div>`:''}
+        ${d.resultado.length?`<div>Resultado: ${d.resultado.join(', ')}</div>`:''}
+        ${d.impacto.length?`<div>Impacto: ${d.impacto.join(', ')}</div>`:''}
+        ${d.obs?`<div style="font-style:italic;color:var(--text2);margin-top:3px">"${d.obs}"</div>`:''}
+      </div>`).join('')}
+    </div>
+
+    <div style="margin-top:1rem;padding:10px;background:var(--surface2);border-radius:8px;font-size:11px;color:var(--text3);line-height:1.5">
+      Este relatório foi gerado automaticamente pelo Diário de Cefaleia — Dr. Vernior Junior. Os dados refletem os registros inseridos pelo próprio paciente. Para análise clínica, considere os critérios ICHD-3 e avalie a possibilidade de cefaleia por abuso de medicamento se o uso de analgésicos for ≥ 10–15 dias/mês.
+    </div>
+  `;
+
+  document.getElementById('relatorio-preview').style.display='block';
+  showToast('Relatório gerado! Use Ctrl+P para imprimir.');
+}
+
+function exportarJSON(){
+  const de = document.getElementById('r-de').value;
+  const ate = document.getElementById('r-ate').value;
+  const filtrados = (de&&ate) ? dados.filter(d=>d.data>=de && d.data<=ate) : dados;
+  const exportData = { perfil, totalRegistros: filtrados.length, geradoEm: new Date().toISOString(), registros: filtrados };
+  const blob = new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url;
+  const nome = perfil ? perfil.nome.replace(/\s+/g,'_') : 'paciente';
+  a.download=`diario_cefaleia_${nome}_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Arquivo baixado!');
+}
+
+// ---- UTILS ----
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  event.target.classList.add('active');
+  if(name==='historico') renderHistorico();
+}
+
+function fmtDate(s){
+  if(!s) return '';
+  const [y,m,d]=s.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
